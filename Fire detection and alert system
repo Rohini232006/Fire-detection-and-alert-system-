@@ -1,0 +1,27 @@
+#define flameSensor A0
+#define tempSensor A1
+#define buzzer 8
+
+void setup() {
+  pinMode(buzzer, OUTPUT);
+  Serial.begin(9600);
+}
+
+void loop() {
+  int flame = analogRead(flameSensor);
+  int temp = analogRead(tempSensor);
+  float temperature = (temp * 5.0 * 100.0) / 1024.0;  // Convert to °C
+
+  Serial.print("Flame: ");
+  Serial.print(flame);
+  Serial.print("  Temp: ");
+  Serial.println(temperature);
+
+  if (flame < 200 || temperature > 50) {  // Fire detected
+    digitalWrite(buzzer, HIGH);
+    Serial.println("🔥 Fire Detected! 🔥");
+  } else {
+    digitalWrite(buzzer, LOW);
+  }
+  delay(500);
+}
